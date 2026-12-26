@@ -33,7 +33,7 @@
           <a class="btn" href="#works">Смотреть работы</a>
           <a class="text-link" href="demos/pulse.html" target="_blank" rel="noopener">Открыть «Пульс» ↗</a>
         </div>
-        <p class="hero-note">Три демо ниже открываются прямо в браузере — без установки и регистрации.</p>
+        <p class="hero-note">Пять демо ниже открываются прямо в браузере — без установки и регистрации.</p>
       </div>
       <figure class="print tilt-l hero-print">
         <a class="zoom" href="shots/pulse.jpg" data-caption="«Пульс» — драм-машина в браузере: один HTML-файл, звук через Web Audio API">
@@ -48,7 +48,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Работы</h2>
-        <p>Пять проектов: три открываются в браузере, ещё два — скриншоты работающих приложений на Flask.</p>
+        <p>Семь проектов: пять открываются в браузере, ещё два — скриншоты работающих приложений на Flask.</p>
       </div>
 
       <!-- 1. Пульс -->
@@ -91,7 +91,89 @@
         </aside>
       </article>
 
-      <!-- 2. НАПРОКАТ -->
+      <!-- 2. Гравитация -->
+      <article class="case" id="gravity">
+        <div class="case-grid">
+          <figure class="print col-7">
+            <a class="zoom" href="shots/gravity.jpg" data-caption="«Гравитация» — песочница N тел: Солнечная система с орбитами и следами">
+              <img src="shots/gravity.jpg" width="1440" height="900" alt="«Гравитация» — тёмный экран песочницы: светящееся солнце, планеты с орбитальными следами и панель управления" loading="lazy">
+            </a>
+            <figcaption><b>«Гравитация»</b><span>Солнечная система: орбиты и следы</span></figcaption>
+          </figure>
+          <div class="col-5 case-copy">
+            <h3>«Гравитация» — песочница N тел</h3>
+            <p class="case-lead">Интерактивная физика в браузере: запускай тела мышью и смотри, как они собираются в орбиты, двойные звёзды и галактики.</p>
+            <p>Потяни мышью по пустому месту — появится стрелка и пунктирная предсказанная траектория, отпусти — тело полетит. Клик по телу — камера следует за ним, колесо — масштаб, правая кнопка — сдвиг.</p>
+            <dl class="facts">
+              <div><dt>Стек</dt><dd>HTML, CSS, JavaScript, Canvas 2D</dd></div>
+              <div><dt>Сценарии</dt><dd>Солнечная система · двойная звезда · галактика из 420 частиц · хаос · пустая песочница</dd></div>
+              <div><dt>Физика</dt><dd>гравитация N тел, интегратор Верле, слияние тел с сохранением импульса</dd></div>
+              <div><dt>Демо</dt><dd><a href="https://fil666-ui.github.io/gravity/" target="_blank" rel="noopener">Открыть «Гравитацию» ↗</a></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="case-grid" style="margin-top: clamp(24px, 3.4vw, 44px)">
+          <figure class="print col-6">
+            <a class="zoom" href="shots/gravity-galaxy.jpg" data-caption="«Гравитация» — сценарий «Галактика»: 420 частиц на орбитах вокруг центральной массы">
+              <img src="shots/gravity-galaxy.jpg" width="1440" height="900" alt="«Гравитация» — сценарий «Галактика»: спиральные рукава из светящихся частиц вокруг яркого центра" loading="lazy">
+            </a>
+            <figcaption><b>Сценарий «Галактика»</b><span>420 частиц, спиральные рукава</span></figcaption>
+          </figure>
+          <div class="col-6 case-copy">
+            <h4 class="mini-title">Что ещё внутри</h4>
+            <ul class="mini-list">
+              <li>«Солнечная система»: солнце, 6 планет и луна</li>
+              <li>«Двойная звезда»: две звезды и 4 планеты на общей орбите</li>
+              <li>«Хаос»: 34 тела, которые сталкиваются и сливаются со вспышкой</li>
+              <li>Сценарий хранится в адресе: #galaxy, #binary, #chaos, #empty</li>
+              <li>Пауза (пробел), скорость 0.25–4×, следы (T), сброс (R)</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Атлас -->
+      <article class="case" id="atlas">
+        <div class="case-grid">
+          <div class="col-5 case-copy">
+            <h3>«Атлас» — генератор карт</h3>
+            <p class="case-lead">Каждое семя — новый остров: рельеф, реки, города, подписи и оформление настоящего картографического листа.</p>
+            <p>Шум Перлина с доменным искажением строит высотную карту, освещение рельефа и горизонтали рисуют горы, реки спускаются по градиенту высот, а города и названия генерируются для каждой карты заново.</p>
+            <dl class="facts">
+              <div><dt>Стек</dt><dd>HTML, CSS, JavaScript, Canvas 2D</dd></div>
+              <div><dt>Стили</dt><dd>Атлас · Ночь · Топо</dd></div>
+              <div><dt>Слои</dt><dd>подписи, сетка, контуры, рельеф</dd></div>
+              <div><dt>Экспорт</dt><dd>PNG 2400×1600</dd></div>
+              <div><dt>Демо</dt><dd><a href="https://fil666-ui.github.io/atlas/" target="_blank" rel="noopener">Открыть «Атлас» ↗</a></dd></div>
+            </dl>
+          </div>
+          <figure class="print col-7">
+            <a class="zoom" href="shots/atlas.jpg" data-caption="«Атлас» — карта «Долина Ясард»: рельеф, горизонтали, реки, города и картуш">
+              <img src="shots/atlas.jpg" width="1440" height="1000" alt="«Атлас» — сгенерированная карта острова с рельефом, реками, городами и панелью управления" loading="lazy">
+            </a>
+            <figcaption><b>«Атлас»</b><span>лист 17 · Долина Ясард</span></figcaption>
+          </figure>
+        </div>
+        <div class="case-grid" style="margin-top: clamp(24px, 3.4vw, 44px)">
+          <figure class="print col-7">
+            <a class="zoom" href="shots/atlas-night.jpg" data-caption="«Атлас» — стиль «Ночь»: тёмная карта со светящимися контурами и береговой линией">
+              <img src="shots/atlas-night.jpg" width="1440" height="1000" alt="«Атлас» — стиль «Ночь»: тёмно-синяя карта острова со светящимися голубыми контурами" loading="lazy">
+            </a>
+            <figcaption><b>Стиль «Ночь»</b><span>тёмная карта со светящимися контурами</span></figcaption>
+          </figure>
+          <div class="col-5 case-copy">
+            <h4 class="mini-title">Что ещё внутри</h4>
+            <ul class="mini-list">
+              <li>Наведение показывает широту, долготу и высоту или глубину</li>
+              <li>Клик по карте ставит метку</li>
+              <li>Семя и стиль сохраняются в адресе — ссылкой можно делиться</li>
+              <li>Стиль «Топо» — минималистичная топографическая карта</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. НАПРОКАТ -->
       <article class="case" id="naprokat">
         <div class="case-grid">
           <figure class="print col-7">
@@ -159,12 +241,12 @@
             <figcaption><b>Каталог</b><span>экскаваторы, самосвалы, автокраны</span></figcaption>
           </figure>
           <div class="col-4 case-copy">
-            <h4 style="font: 600 15px/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line)">Ещё внутри</h4>
-            <ul class="facts">
-              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Калькулятор стоимости с независимым серверным расчётом</li>
-              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Мобильное меню и панель «Позвонить / Оставить заявку»</li>
-              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Загрузка и конвертация фото техники</li>
-              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Хеширование паролей, CSRF-защита, ограничение частоты форм</li>
+            <h4 class="mini-title">Ещё внутри</h4>
+            <ul class="mini-list">
+              <li>Калькулятор стоимости с независимым серверным расчётом</li>
+              <li>Мобильное меню и панель «Позвонить / Оставить заявку»</li>
+              <li>Загрузка и конвертация фото техники</li>
+              <li>Хеширование паролей, CSRF-защита, ограничение частоты форм</li>
             </ul>
           </div>
         </div>
@@ -240,6 +322,7 @@
             <li>Адаптивная вёрстка</li>
             <li>JavaScript</li>
             <li>Web Audio API</li>
+            <li>Canvas 2D</li>
           </ul>
         </div>
         <div class="skill-col">
