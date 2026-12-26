@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru" data-look="lilac">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Крутая Маникюрша — маникюр и педикюр в Петербурге</title>
+<meta name="description" content="Маникюр, френч, рисунки на ногтях и педикюр в Санкт-Петербурге. Выберите работу и запишитесь в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1726;--paper:#f4f3f6;--rule:#cbc7d2;--soft:#5b5466;--polish:#b9a6de;--on:#1d1726;--display:"Dela Gothic One","Arial Black",sans-serif}
+[data-look=red]{--polish:#c9150f;--on:#fff}
+[data-look=french]{--polish:#e6c2b9;--on:#1d1726}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:400 17px/1.55 Onest,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.wrap{max-width:1208px;margin:auto;padding:0 24px}
+h1,h2,.logo{font-family:var(--display);font-weight:400;line-height:1.02}
+h2{font-size:clamp(32px,4.6vw,60px);text-wrap:balance}
+section{padding:96px 0}
+.polish{background:var(--polish);color:var(--on);transition:background-color .5s,color .3s}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--on);color:var(--polish);padding:15px 28px;font-weight:700;text-decoration:none;transition:background-color .5s,color .3s,transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+
+header{position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-size:19px;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:24px}
+nav a{font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+header .btn{padding:10px 20px}
+
+.hero{padding:32px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:48px;align-items:center}
+h1{font-size:min(6vw,84px)}
+.hero p{font-size:20px;max-width:28em;margin:24px 0 28px}
+.photo{aspect-ratio:1;border-radius:28px;overflow:hidden}
+.photo img.swap{animation:swap .45s ease-out}
+@keyframes swap{from{opacity:0;transform:scale(1.05)}}
+.looks{display:flex;gap:12px;margin-top:36px}
+.look{width:104px;padding:0;border:0;background:none;text-align:left;font-size:15px;font-weight:500}
+.look img{height:104px;border-radius:18px;margin-bottom:8px}
+.look[aria-pressed=true] img{box-shadow:0 0 0 3px var(--polish),0 0 0 6px var(--on)}
+
+.head{display:grid;grid-template-columns:1.3fr 1fr;gap:16px 48px;align-items:end;margin-bottom:40px}
+.head p{max-width:34em}
+.works{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;grid-auto-flow:dense;list-style:none;padding:0}
+.works li{aspect-ratio:1}
+.works .big{grid-area:span 2/span 2}
+.works li:nth-child(1){grid-area:1/1/3/3}
+.works li:nth-child(4){grid-area:1/4/3/6}
+.works li:nth-child(7){grid-area:3/2/5/4}
+.work{position:relative;width:100%;height:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:var(--rule)}
+.work img{transition:transform .4s}
+.work:hover img{transform:scale(1.05)}
+.work span{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);background:var(--paper);color:var(--ink);border-radius:12px;padding:5px 11px;font-size:14px;line-height:1.3;font-weight:500;text-align:left}
+.work[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 7px var(--ink)}
+.work:focus-visible{outline-color:var(--ink)}
+
+.services{padding-top:0}
+.price{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.price button{width:100%;display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px 32px;align-items:baseline;text-align:left;padding:20px 0;border:0;border-bottom:1px solid var(--rule);background:none;transition:padding .2s,background-color .2s,color .2s}
+.price button:hover,.price button[aria-pressed=true]{background:var(--polish);color:var(--on);padding-left:20px;padding-right:20px}
+.price b{font-size:21px}
+.price span:last-child{font-weight:700;font-size:21px;white-space:nowrap}
+.note{margin-top:16px;color:var(--soft)}
+
+.place{background:var(--ink);color:var(--paper)}
+.place .wrap{display:grid;grid-template-columns:320px 1fr;gap:64px;align-items:center}
+.place .photo{border-radius:24px}
+.place p{max-width:36em;margin-top:20px;font-size:19px}
+
+.book .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.book h2{margin-bottom:20px}
+.msg{margin-top:28px;background:var(--paper);color:var(--ink);border-radius:22px 22px 22px 4px;padding:18px 22px;white-space:pre-line;overflow-wrap:anywhere;max-width:30em}
+form{display:grid;gap:22px}
+label,legend{display:block;font-weight:700;margin-bottom:8px;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+.field{width:100%;min-height:52px;border:2px solid transparent;border-radius:14px;background:var(--paper);color:var(--ink);padding:10px 16px}
+.field[aria-invalid=true]{border-color:var(--ink)}
+.times{display:flex;flex-wrap:wrap;gap:10px}
+.times label{position:relative;margin:0;font-weight:500;cursor:pointer}
+.times input{position:absolute;opacity:0}
+.times span{display:block;border:2px solid var(--on);border-radius:999px;padding:9px 18px}
+.times input:checked+span{background:var(--on);color:var(--polish)}
+.times input:focus-visible+span{outline:3px solid currentColor;outline-offset:3px}
+.err{font-weight:700}
+.err:empty{display:none}
+
+footer{background:var(--ink);color:var(--paper);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+
+@media(max-width:820px){
+ nav{display:none}
+ section{padding:64px 0}
+ .hero{padding:16px 0 48px}
+ .hero .wrap,.head,.place .wrap,.book .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+ .head{gap:16px}
+ h1{font-size:min(11.4vw,84px)}
+ .hero p{font-size:18px;margin:18px 0 22px}
+ .hero .photo{max-width:520px;width:100%}
+ .works{grid-template-columns:1fr 1fr}
+ .works li:nth-child(n){grid-area:auto}
+ .works li.big:nth-child(n){grid-area:span 2/span 2}
+ .services{padding-top:0}
+ .price button{grid-template-columns:1fr auto}
+ .price button span:nth-child(2){grid-column:1/-1;grid-row:2}
+ .place .photo{width:min(100%,280px)}
+}
+@media(max-width:480px){.wrap{padding:0 16px}.logo{font-size:16px}.look{width:88px}.look img{height:88px}.work span{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="polish"><div class="wrap">
+ <a class="logo" href="#top">Крутая Маникюрша</a>
+ <nav aria-label="Разделы"><a href="#works">Работы</a><a href="#services">Услуги</a><a href="#place">Кабинет</a></nav>
+ <a class="btn" href="#book">Записаться</a>
+</div></header>
+
+<main id="top">
+<section class="hero polish"><div class="wrap">
+ <div>
+  <h1>Крутая маникюрша</h1>
+  <p>Ровный цвет, френч с блёстками или рисунок на каждом ногте. Маникюр и педикюр в Санкт-Петербурге.</p>
+  <a class="btn" href="#book">Записаться в WhatsApp</a>
+  <div class="looks" id="looks" role="group" aria-label="Примерить цвет сайта"></div>
+ </div>
+ <div class="photo"><img id="heroPhoto" src="img/lilac.jpg" width="770" height="770" alt="Сиреневый маникюр"></div>
+</div></section>
+
+<section id="works"><div class="wrap">
+ <div class="head"><h2>Выберите, что хочется себе</h2><p>Нажмите на фото, и работа попадёт в заявку. Мастер сразу увидит, какой результат вы ждёте.</p></div>
+ <ul class="works" id="gallery"></ul>
+</div></section>
+
+<section id="services" class="services"><div class="wrap">
+ <div class="head"><h2>Услуги и цены</h2></div>
+ <ul class="price" id="price"></ul>
+ <p class="note">Цены указаны для примера.</p>
+</div></section>
+
+<section id="place" class="place"><div class="wrap">
+ <div class="photo"><img src="img/chair.jpg" width="378" height="378" loading="lazy" alt="Белое педикюрное кресло в кабинете"></div>
+ <div><h2>Педикюр в удобном кресле</h2><p>В кабинете стоит педикюрное кресло с отдельными опорами для ног. Можно откинуться и отдохнуть, пока мастер работает.</p><p>Больше фото и 13 отзывов есть в 2ГИС: ищите «Крутая Маникюрша».</p></div>
+</div></section>
+
+<section id="book" class="book polish"><div class="wrap">
+ <div><h2>Запись</h2><p>Заполните форму, и сообщение для мастера соберётся само. Останется отправить его в WhatsApp.</p><div class="msg" id="msg" aria-label="Текст сообщения"></div></div>
+ <form id="form" novalidate>
+  <div><label for="name">Как вас зовут</label><input class="field" id="name" autocomplete="given-name" maxlength="50" aria-describedby="err"></div>
+  <div><label for="service">Услуга</label><select class="field" id="service"></select></div>
+  <div><label for="work">Работа для примера</label><select class="field" id="work"></select></div>
+  <fieldset><legend>Когда удобно</legend><div class="times" id="times"></div></fieldset>
+  <p class="err" id="err" role="alert"></p>
+  <div><button class="btn">Открыть WhatsApp</button></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="logo">Крутая Маникюрша</span><span>Санкт-Петербург</span><a href="#book">Записаться</a></div></footer>
+
+<script>
+// Номер мастера: только цифры, например '79001234567'.
+// Пока он пустой, WhatsApp предложит выбрать получателя вручную.
+const PHONE = '';
+
+const WORKS = [
+  ['lilac', 'Сиреневый', 1], ['blue', 'Сине-белый рисунок'], ['yellow', 'Горчичный с рисунком'],
+  ['red', 'Красный глянец', 1], ['japan', 'Графика с красным'], ['milk', 'Молочный'],
+  ['french', 'Френч с блёстками', 1], ['mountains', 'Чёрные горы'], ['violet', 'Фиолетовый с узором'],
+  ['duo', 'Розовый и фуксия'], ['fuchsia', 'Фуксия']
+];
+// Услуги и цены для примера: заменить на прайс мастера.
+const SERVICES = [
+  ['Маникюр с покрытием', 'Обработка, выравнивание и один цвет', 'от 2 300 ₽'],
+  ['Френч', 'Классический белый край или с блёстками', 'от 2 700 ₽'],
+  ['Маникюр с рисунком', 'Графика, узоры, надписи', 'от 2 900 ₽'],
+  ['Маникюр без покрытия', 'Аккуратная форма и кутикула', 'от 1 300 ₽'],
+  ['Педикюр', 'Обработка стоп и пальцев, покрытие по желанию', 'от 2 800 ₽']
+];
+const TIMES = ['Будни днём', 'Будни вечером', 'Выходные'];
+const LOOKS = [['lilac', 'Сиреневый'], ['red', 'Красный'], ['french', 'Френч']];
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids);
+  return n;
+};
+const press = (box, active) => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === active));
+
+LOOKS.forEach(([id, label]) => {
+  const b = el('button', { type: 'button', className: 'look' }, el('img', { src: `img/${id}.jpg`, alt: '' }), label);
+  b.setAttribute('aria-pressed', id === 'lilac');
+  b.onclick = () => {
+    document.documentElement.dataset.look = id;
+    const img = $('heroPhoto');
+    img.src = `img/${id}.jpg`;
+    img.alt = `Маникюр: ${label.toLowerCase()}`;
+    img.classList.remove('swap');
+    void img.offsetWidth;
+    img.classList.add('swap');
+    press($('looks'), b);
+  };
+  $('looks').append(b);
+});
+
+$('work').append(new Option('Пока не решила', ''));
+WORKS.forEach(([id, label, big]) => {
+  const b = el('button', { type: 'button', className: 'work' }, el('img', { src: `img/${id}.jpg`, alt: '', loading: 'lazy' }), el('span', { textContent: label }));
+  b.dataset.value = label;
+  b.onclick = () => { $('work').value = $('work').value === label ? '' : label; sync(); };
+  $('gallery').append(el('li', { className: big ? 'big' : '' }, b));
+  $('work').append(new Option(label, label));
+});
+
+SERVICES.forEach(([label, text, cost]) => {
+  const b = el('button', { type: 'button' }, el('b', { textContent: label }), el('span', { textContent: text }), el('span', { textContent: cost }));
+  b.dataset.value = label;
+  b.onclick = () => { $('service').value = label; sync(); $('book').scrollIntoView(); };
+  $('price').append(el('li', {}, b));
+  $('service').append(new Option(label, label));
+});
+
+TIMES.forEach((t, i) => $('times').append(
+  el('label', {}, el('input', { type: 'radio', name: 'time', value: t, checked: i === 0 }), el('span', { textContent: t }))
+));
+
+function message() {
+  const name = $('name').value.trim();
+  const work = $('work').value;
+  const time = document.querySelector('[name=time]:checked').value.toLowerCase();
+  return [
+    name ? `Здравствуйте! Меня зовут ${name}.` : 'Здравствуйте!',
+    `Хочу записаться: ${$('service').value.toLowerCase()}.`,
+    work && `Понравилась работа «${work}».`,
+    `Удобное время: ${time}.`
+  ].filter(Boolean).join('\n');
+}
+function sync() {
+  $('msg').textContent = message();
+  const mark = (box, value) => press(box, [...box.querySelectorAll('button')].find(b => b.dataset.value === value));
+  mark($('gallery'), $('work').value);
+  mark($('price'), $('service').value);
+}
+$('form').addEventListener('input', () => {
+  if ($('name').value.trim()) { $('err').textContent = ''; $('name').removeAttribute('aria-invalid'); }
+  sync();
+});
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!$('name').value.trim()) {
+    $('err').textContent = 'Напишите имя, чтобы мастер знал, как к вам обращаться.';
+    $('name').setAttribute('aria-invalid', 'true');
+    $('name').focus();
+    return;
+  }
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
+});
+sync();
+</script>
+</body>
+</html>

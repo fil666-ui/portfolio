@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио — лендинги и интерактивные страницы</title>
+<meta name="description" content="Портфолио: лендинги, интерактивные страницы и платформы аренды на HTML, CSS, JavaScript и Flask. Живые демо и скриншоты.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="mark" href="#top">Портфолио</a>
+    <nav aria-label="Разделы">
+      <a href="#works">Работы</a>
+      <a href="#skills">Навыки</a>
+      <a href="#process">О задаче</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">HTML · CSS · JavaScript · Flask</p>
+        <h1>Лендинги и интерактивные страницы</h1>
+        <p class="lead">Делаю страницы, где посетителю сразу понятно, что посмотреть, попробовать или заказать. Могу сверстать лендинг по макету, поправить мобильную версию готового сайта или добавить интерактивный блок на JavaScript.</p>
+        <div class="actions">
+          <a class="btn" href="#works">Смотреть работы</a>
+          <a class="text-link" href="demos/pulse.html" target="_blank" rel="noopener">Открыть «Пульс» ↗</a>
+        </div>
+        <p class="hero-note">Три демо ниже открываются прямо в браузере — без установки и регистрации.</p>
+      </div>
+      <figure class="print tilt-l hero-print">
+        <a class="zoom" href="shots/pulse.jpg" data-caption="«Пульс» — драм-машина в браузере: один HTML-файл, звук через Web Audio API">
+          <img src="shots/pulse.jpg" width="1280" height="960" alt="«Пульс» — драм-машина в браузере: сетка из 16 шагов и четыре дорожки">
+        </a>
+        <figcaption><b>«Пульс»</b><span>драм-машина в браузере</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Работы</h2>
+        <p>Пять проектов: три открываются в браузере, ещё два — скриншоты работающих приложений на Flask.</p>
+      </div>
+
+      <!-- 1. Пульс -->
+      <article class="case" id="pulse">
+        <div class="browser">
+          <div class="browser-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">pulse.html — один файл, работает без сервера</span>
+            <a class="browser-open" href="demos/pulse.html" target="_blank" rel="noopener">Открыть на весь экран ↗</a>
+          </div>
+          <iframe src="demos/pulse.html" title="«Пульс» — драм-машина в браузере: живое демо" loading="lazy"></iframe>
+        </div>
+
+        <div class="case-grid" style="margin-top: clamp(26px, 3.4vw, 44px)">
+          <div class="col-7 case-copy">
+            <h3>«Пульс» — драм-машина в браузере</h3>
+            <p class="case-lead">Четыре дорожки, шестнадцать шагов и один такт, который звучит по-твоему.</p>
+            <p>Нажмите «Играть», включайте и выключайте удары в сетке и слушайте, как меняется ритм. Внутри — четыре инструмента, 16 шагов, три готовых рисунка и темп от 65 до 170 BPM.</p>
+            <p>Звук синтезируется в браузере через Web Audio API. Демо помещается в один HTML-файл и работает без сервера.</p>
+          </div>
+          <dl class="col-5 facts">
+            <div><dt>Стек</dt><dd>HTML, CSS, JavaScript, Web Audio API</dd></div>
+            <div><dt>Внутри</dt><dd>4 инструмента · 16 шагов · 3 рисунка · 65–170 BPM</dd></div>
+            <div><dt>Формат</dt><dd>один HTML-файл, без сервера</dd></div>
+            <div><dt>Демо</dt><dd><a href="demos/pulse.html" target="_blank" rel="noopener">Открыть «Пульс» ↗</a></dd></div>
+          </dl>
+        </div>
+
+        <aside class="bonus" aria-label="«Подари бит»">
+          <figure class="print tilt-r">
+            <a class="zoom" href="shots/podari-bit.jpg" data-caption="«Подари бит» — музыкальная открытка на основе «Пульса»">
+              <img src="shots/podari-bit.jpg" width="1280" height="900" alt="«Подари бит» — страница с сеткой ударов и кнопкой «Слушать»" loading="lazy">
+            </a>
+          </figure>
+          <div>
+            <h4>«Подари бит» — музыкальная открытка</h4>
+            <p>Собери свой рисунок, послушай и получи ссылку, чтобы отправить другу. Та же драм-машина, но как подарок.</p>
+            <a class="text-link" href="demos/podari-bit.html" target="_blank" rel="noopener">Открыть «Подари бит» ↗</a>
+          </div>
+        </aside>
+      </article>
+
+      <!-- 2. НАПРОКАТ -->
+      <article class="case" id="naprokat">
+        <div class="case-grid">
+          <figure class="print col-7">
+            <a class="zoom" href="shots/naprokat-home.jpg" data-caption="НАПРОКАТ — первый экран: выбираешь потребность и сразу видишь подходящую позицию с ценой">
+              <img src="shots/naprokat-home.jpg" width="1440" height="1000" alt="НАПРОКАТ — первый экран платформы аренды: заголовок «Нужное — напрокат» и карточка перфоратора" loading="lazy">
+            </a>
+            <figcaption><b>НАПРОКАТ</b><span>первый экран: потребность → позиция с ценой</span></figcaption>
+          </figure>
+          <div class="col-5 case-copy">
+            <h3>НАПРОКАТ — платформа аренды</h3>
+            <p class="case-lead">Каталог, расчёт стоимости, заявки и админка в одном приложении на Flask.</p>
+            <p>Один и тот же код подходит для проката инструмента, спецтехники, авто, праздничного инвентаря: название, тексты, цены, единицы измерения и логотип меняются в админке без правки кода.</p>
+            <p>В демо — шесть позиций в шести категориях: от перфоратора и камеры до проектора и палатки.</p>
+            <dl class="facts">
+              <div><dt>Стек</dt><dd>Python, Flask, SQLite, Jinja, HTML, CSS, JavaScript</dd></div>
+              <div><dt>Каталог</dt><dd>поиск, категории, фильтры по цене, сортировка</dd></div>
+              <div><dt>Заявки</dt><dd>расчёт на клиенте и на сервере, статусы в админке</dd></div>
+              <div><dt>Настройка</dt><dd>брендинг, тексты, позиции и категории в админке</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="case-grid" style="margin-top: clamp(24px, 3.4vw, 44px)">
+          <figure class="print col-6">
+            <a class="zoom" href="shots/naprokat-catalog.jpg" data-caption="НАПРОКАТ — каталог: поиск, категории, цена за час и за смену">
+              <img src="shots/naprokat-catalog.jpg" width="1440" height="1100" alt="НАПРОКАТ — страница каталога с поиском, фильтрами и карточками позиций" loading="lazy">
+            </a>
+            <figcaption><b>Каталог</b><span>поиск, категории, цена за час и за смену</span></figcaption>
+          </figure>
+          <figure class="print col-6">
+            <a class="zoom" href="shots/naprokat-machine.jpg" data-caption="НАПРОКАТ — карточка позиции: характеристики, условия аренды и заявка">
+              <img src="shots/naprokat-machine.jpg" width="1440" height="1100" alt="НАПРОКАТ — карточка перфоратора Makita HR2470 с характеристиками и кнопкой «Рассчитать и заказать»" loading="lazy">
+            </a>
+            <figcaption><b>Карточка позиции</b><span>характеристики, условия аренды, заявка</span></figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- 3. ПРОМАРЕНДА -->
+      <article class="case" id="promarenda">
+        <div class="case-grid">
+          <div class="col-5 case-copy">
+            <h3>ПРОМАРЕНДА — сайт аренды спецтехники</h3>
+            <p class="case-lead">Коммерческий сайт аренды спецтехники с экипажем: каталог, калькулятор и заявки.</p>
+            <p>Клиент выбирает технику, считает смену и оставляет заявку — она сохраняется в SQLite и приходит в Telegram. В админке — заявки со статусами, техника, категории, тексты, контакты и брендинг.</p>
+            <dl class="facts">
+              <div><dt>Стек</dt><dd>Python, Flask, SQLite, Jinja, HTML, CSS, JavaScript</dd></div>
+              <div><dt>Каталог</dt><dd>поиск, категории, фильтры и сортировка</dd></div>
+              <div><dt>Расчёт</dt><dd>смены, часы, доставка и допуслуги — на клиенте и на сервере</dd></div>
+              <div><dt>Заявки</dt><dd>статусы «Новая / Подтверждена / В работе / Завершена / Отменена»</dd></div>
+              <div><dt>Уведомления</dt><dd>Telegram-бот; ошибка сети не отменяет заявку</dd></div>
+            </dl>
+          </div>
+          <figure class="print col-7">
+            <a class="zoom" href="shots/promarenda-home.jpg" data-caption="ПРОМАРЕНДА — первый экран: «Сила вашей техники. Точность ваших сроков»">
+              <img src="shots/promarenda-home.jpg" width="1440" height="1000" alt="ПРОМАРЕНДА — первый экран сайта аренды спецтехники с экскаватором-погрузчиком JCB 3CX" loading="lazy">
+            </a>
+            <figcaption><b>ПРОМАРЕНДА</b><span>первый экран</span></figcaption>
+          </figure>
+        </div>
+        <div class="case-grid" style="margin-top: clamp(24px, 3.4vw, 44px)">
+          <figure class="print col-8">
+            <a class="zoom" href="shots/promarenda-catalog.jpg" data-caption="ПРОМАРЕНДА — каталог: экскаваторы, самосвалы, автокраны">
+              <img src="shots/promarenda-catalog.jpg" width="1440" height="1100" alt="ПРОМАРЕНДА — каталог спецтехники с поиском, категориями и фильтрами" loading="lazy">
+            </a>
+            <figcaption><b>Каталог</b><span>экскаваторы, самосвалы, автокраны</span></figcaption>
+          </figure>
+          <div class="col-4 case-copy">
+            <h4 style="font: 600 15px/1.3 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-bottom: 14px; border-bottom: 1px solid var(--line)">Ещё внутри</h4>
+            <ul class="facts">
+              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Калькулятор стоимости с независимым серверным расчётом</li>
+              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Мобильное меню и панель «Позвонить / Оставить заявку»</li>
+              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Загрузка и конвертация фото техники</li>
+              <li style="padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-soft)">Хеширование паролей, CSRF-защита, ограничение частоты форм</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Крутая Маникюрша -->
+      <article class="case" id="nails">
+        <div class="case-grid">
+          <figure class="print col-7">
+            <a class="zoom" href="shots/nails.jpg" data-caption="«Крутая Маникюрша» — первый экран: работы, выбор по фото и запись через WhatsApp">
+              <img src="shots/nails.jpg" width="1440" height="1000" alt="«Крутая Маникюрша» — лендинг маникюра в Санкт-Петербурге: сиреневый первый экран, фото работ и кнопка записи" loading="lazy">
+            </a>
+            <figcaption><b>«Крутая Маникюрша»</b><span>первый экран</span></figcaption>
+          </figure>
+          <div class="col-5 case-copy">
+            <h3>«Крутая Маникюрша» — лендинг маникюра в Петербурге</h3>
+            <p class="case-lead">Лендинг мастера: работу выбирают по фото, а заявка уходит в WhatsApp.</p>
+            <p>Нажмите на фото — работа попадёт в заявку, и мастер сразу увидит, какой результат ждёт клиент. Галерея, услуги и цены, адаптивная вёрстка.</p>
+            <dl class="facts">
+              <div><dt>Стек</dt><dd>HTML, CSS, JavaScript</dd></div>
+              <div><dt>Выбор работы</dt><dd>по фото, с подписью в заявке</dd></div>
+              <div><dt>Запись</dt><dd>кнопка WhatsApp</dd></div>
+              <div><dt>Адаптив</dt><dd>мобильная и десктопная версии</dd></div>
+            </dl>
+            <div class="case-actions">
+              <a class="btn" href="demos/nails/index.html" target="_blank" rel="noopener">Открыть демо ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. klavirr -->
+      <article class="case" id="klavirr">
+        <figure class="print">
+          <a class="zoom" href="shots/klavirr.jpg" data-caption="klavirr — первый экран: примерка цвета, каталог работ, услуги и курсы">
+            <img src="shots/klavirr.jpg" width="1440" height="1000" alt="klavirr — ярко-розовый первый экран студии ногтей с крупным заголовком «Твой цвет» и иллюстрацией ногтей" loading="lazy">
+          </a>
+          <figcaption><b>klavirr</b><span>первый экран: примерка цвета</span></figcaption>
+        </figure>
+        <div class="case-grid" style="margin-top: clamp(26px, 3.4vw, 44px)">
+          <div class="col-5 case-copy">
+            <h3>klavirr — студия ногтей и курсов</h3>
+            <p class="case-lead">Лендинг, где можно примерить цвет, выбрать работу и записаться на услугу или курс.</p>
+            <p>На первом экране — примерка цвета, дальше каталог работ с фильтрами, услуги и цены, три курса и форма записи.</p>
+            <div class="case-actions">
+              <a class="btn" href="demos/klavirr/index.html" target="_blank" rel="noopener">Открыть демо ↗</a>
+            </div>
+          </div>
+          <dl class="col-7 facts">
+            <div><dt>Стек</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Первый экран</dt><dd>примерка цвета на иллюстрации</dd></div>
+            <div><dt>Работы</dt><dd>8 карточек с фильтрами «Однотон / Эффекты / Френч / Рисунок»</dd></div>
+            <div><dt>Курсы</dt><dd>3 программы с ценой и заявкой</dd></div>
+            <div><dt>Запись</dt><dd>услуга, день, время, контакт</dd></div>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Что умею</h2>
+        <p>Фронтенд и небольшие веб-приложения: от одного HTML-файла до каталога с админкой.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-col">
+          <h3>Фронтенд</h3>
+          <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Адаптивная вёрстка</li>
+            <li>JavaScript</li>
+            <li>Web Audio API</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Бэкенд</h3>
+          <ul>
+            <li>Python</li>
+            <li>Flask</li>
+            <li>SQLite</li>
+            <li>Jinja</li>
+          </ul>
+        </div>
+        <div class="skill-col">
+          <h3>Делаю</h3>
+          <ul>
+            <li>Лендинги</li>
+            <li>Интерактивные страницы</li>
+            <li>Каталоги с заявками</li>
+            <li>Админ-панели</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>О задаче</h2>
+        <p>Как проходит работа — коротко, до старта.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step">
+          <h3>Пришлите пример</h3>
+          <p>Чтобы оценить задачу, попрошу ссылку на сайт или макет и один пример нужного результата.</p>
+        </div>
+        <div class="step">
+          <h3>Согласуем результат</h3>
+          <p>До начала работы согласуем, что должно получиться, срок и цену.</p>
+        </div>
+        <div class="step">
+          <h3>Начнём с одной страницы</h3>
+          <p>Если проект большой, начнём с одной страницы или функции, которую можно проверить отдельно.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="mark" href="#top">Портфолио</a>
+    <nav aria-label="Разделы">
+      <a href="#works">Работы</a>
+      <a href="#skills">Навыки</a>
+      <a href="#process">О задаче</a>
+    </nav>
+    <small>Шрифты Onest и Oswald — по лицензии SIL Open Font License. Демо и скриншоты — собственные работы.</small>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Просмотр скриншота">
+  <div class="lightbox-inner">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-bar">
+      <span id="lightbox-cap"></span>
+      <button class="lightbox-close" type="button">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  var cap = document.getElementById('lightbox-cap');
+  if (!dlg || !dlg.showModal) return;
+  document.querySelectorAll('a.zoom').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var thumb = a.querySelector('img');
+      img.src = a.getAttribute('href');
+      img.alt = thumb ? thumb.alt : '';
+      cap.textContent = a.getAttribute('data-caption') || '';
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.querySelector('.lightbox-close').addEventListener('click', function () { dlg.close(); });
+})();
+</script>
+</body>
+</html>

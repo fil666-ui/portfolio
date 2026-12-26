@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>klavirr — ногти и курсы</title>
+<meta name="description" content="Маникюр, дизайн ногтей и курсы от klavirr. Онлайн-запись.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff2bd6;--ink:#12020f;--deep:#2a0624;--pale:#ffe3f9;--line:#5b2350;--lime:#c8f52a;--blue:#2438e8;--orange:#ff7a3d;--display:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 17px/1.5 "Golos Text",system-ui,sans-serif;background:var(--ink);color:var(--pale);overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pinkbg :focus-visible{outline-color:var(--ink)}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+h1,h2,h3,.logo,.price{font-family:var(--display);font-weight:900;line-height:.9;text-transform:uppercase}
+h2{font-size:clamp(52px,8vw,104px);margin-bottom:32px;text-wrap:balance}
+h3{font-size:34px}
+section{padding:88px 0}
+.pinkbg{background:var(--pink);color:var(--ink)}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:#fff;padding:14px 26px;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.btn.hot{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn.hot:hover{background:#fff;border-color:#fff}
+
+header{position:sticky;top:0;z-index:5;background:var(--ink)}
+header .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-size:36px;text-decoration:none;color:var(--pink);margin-right:auto;text-transform:lowercase}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--pink)}
+header .btn{padding:8px 18px}
+
+.hero{padding:40px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(88px,23.5vw,330px);line-height:.74;letter-spacing:-.02em;padding-top:.06em}
+.hero-row{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:end;margin-top:36px}
+.hero-text{padding-bottom:56px}
+.hero-text p{font-size:20px;font-weight:500;max-width:27em;margin-bottom:24px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.nails{display:flex;align-items:flex-end;gap:1.5%;margin-bottom:-70px}
+.finger{width:19%;margin-bottom:var(--y);translate:0 var(--lift,0px);transition:translate .3s cubic-bezier(.2,1.6,.4,1)}
+.finger>svg{display:block;width:100%;height:auto;animation:tap 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
+.finger.dip{animation:dip .5s ease-in-out}
+@keyframes tap{0%,55%,100%{transform:none}70%{transform:translateY(-20px)}82%{transform:translateY(5px)}}
+@keyframes dip{50%{transform:translateY(70px)}}
+.hero h1 span{display:inline-block;animation:drop .6s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*.045s);transition:translate .2s}
+.hero h1 span:hover{translate:0 -10px}
+@keyframes drop{from{transform:translateY(-110%) rotate(-14deg)}}
+.tape{background:var(--lime);color:var(--ink);overflow:hidden;rotate:-1.5deg;width:104%;margin:-14px -2% 0;position:relative;z-index:2}
+.tape div{display:flex;width:max-content;animation:run 26s linear infinite}
+.tape:hover div{animation-play-state:paused}
+.tape span{display:flex;align-items:center;font:900 44px/1 var(--display);text-transform:uppercase;padding:10px 0;white-space:nowrap}
+.tape svg{height:38px;width:auto;margin:0 22px;rotate:18deg}
+@keyframes run{to{transform:translateX(-50%)}}
+.anim h2{opacity:0}
+.anim h2.in{opacity:1;animation:slam .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes slam{from{opacity:0;transform:translateY(60px) rotate(-3deg)}}
+.picker{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:28px;font-weight:500}
+.picker span{width:100%}
+.sw{width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;padding:0}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--pink),0 0 0 6px var(--ink)}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{background:transparent;border:2px solid var(--line);padding:9px 16px;font-weight:500}
+.chip:hover:not(:disabled){border-color:var(--pink)}
+.chip[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.work{border:0;padding:36px 18px 18px;color:var(--ink);rotate:-1.6deg;transition:rotate .25s,scale .25s;animation:pop .45s cubic-bezier(.2,1.5,.4,1) backwards;animation-delay:calc(var(--i)*.05s);text-align:left;display:flex;flex-direction:column;gap:24px}
+.work:nth-child(even){rotate:1.8deg}
+.work:nth-child(3n){translate:0 10px}
+.work:hover,.work:focus-visible{rotate:0deg;scale:1.04;z-index:1}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.work .set{display:flex;gap:5%;justify-content:center}
+.work svg{width:28%;height:auto;transform-origin:50% 100%;transition:transform .3s cubic-bezier(.2,1.8,.4,1)}
+.work:hover svg:nth-child(1),.work:focus-visible svg:nth-child(1){transform:rotate(-14deg)}
+.work:hover svg:nth-child(2),.work:focus-visible svg:nth-child(2){transform:translateY(-14px)}
+.work:hover svg:nth-child(3),.work:focus-visible svg:nth-child(3){transform:rotate(14deg)}
+.work b{display:block;font:900 32px/.95 var(--display);text-transform:uppercase}
+.work small{font-size:15px;text-decoration:underline;text-underline-offset:3px}
+
+.svc{list-style:none;padding:0;border-top:3px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:1.2fr 1.4fr auto auto;gap:24px;align-items:center;padding:20px 0;border-bottom:3px solid var(--ink);transition:padding .25s,background .15s,color .15s}
+.svc li:hover{background:var(--ink);color:#fff;padding-left:24px;padding-right:24px}
+.svc li:hover .btn{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.price{font-size:40px;white-space:nowrap}
+
+.courses{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.course{background:var(--deep);padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start;transition:rotate .25s}
+.course:hover{rotate:-1deg}
+.course.main{grid-row:span 2;background:var(--lime);color:var(--ink);position:relative}
+.course.pk{background:var(--pink);color:var(--ink)}
+.course.bl{background:var(--blue);color:#fff}
+.course h3{font-size:44px}
+.sticker{position:absolute;right:28px;bottom:24px;width:118px;height:auto;rotate:12deg;animation:sway 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{50%{transform:rotate(-16deg)}}
+.course.main h3{font-size:clamp(48px,6vw,80px)}
+.course ul,.course ol{padding-left:20px;display:grid;gap:6px}
+.course .foot{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+
+.book{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
+.book h2{margin-bottom:20px}
+form{display:grid;gap:24px}
+fieldset{border:0;padding:0;min-width:0}
+legend,label{font-weight:700;margin-bottom:8px;display:block}
+.field{width:100%;background:var(--deep);border:2px solid var(--line);padding:13px 14px;border-radius:0}
+.field:focus{border-color:var(--pink);outline:0}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 12px}
+.days .chip{flex:none;text-align:center;line-height:1.25}
+.times{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.err{color:#ffb0b0;font-weight:500}
+.err:empty{display:none}
+
+footer{padding:40px 0;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+footer .logo{color:inherit}
+.link{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px}
+
+dialog{margin:auto;width:min(560px,calc(100% - 32px));max-height:85vh;overflow:auto;border:3px solid var(--pink);background:var(--ink);color:var(--pale);padding:32px}
+.bit{position:fixed;top:-90px;width:34px;pointer-events:none;animation:fall var(--t) cubic-bezier(.3,.2,.7,1) var(--d) both}
+@keyframes fall{to{transform:translateY(calc(100vh + 200px)) rotate(var(--r))}}
+.btn:active,.chip:active:not(:disabled),.sw:active{scale:.93}
+.sw{transition:scale .2s cubic-bezier(.2,1.8,.4,1)}.sw:hover{scale:1.15}
+dialog::backdrop{background:rgba(18,2,15,.8)}
+dialog h3{font-size:48px;margin-bottom:16px}
+dialog p{margin-bottom:16px}
+dialog .acts{margin-top:24px}
+.rec{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:2px solid var(--line);overflow-wrap:anywhere}
+
+@media(max-width:900px){
+ nav{display:none}
+ section{padding:64px 0}
+ .hero{padding:28px 0 0}
+ .hero-row,.book,.courses{grid-template-columns:1fr}
+ .hero-text{padding-bottom:0}
+ .gallery{grid-template-columns:1fr 1fr}
+ .svc li{grid-template-columns:1fr auto;gap:8px 16px}
+ .svc p{grid-column:1/-1;grid-row:2}
+ .svc .btn{grid-column:1/-1;text-align:center}
+ .book{gap:24px}
+}
+@media(max-width:480px){.wrap{padding:0 16px}.two{grid-template-columns:1fr}.work{padding:24px 12px 14px}.course{padding:24px}.work b{font-size:26px}.tape span{font-size:34px}.tape svg{height:30px}.sticker{width:76px;right:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.anim h2{opacity:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top">klavirr</a>
+ <nav aria-label="Разделы"><a href="#works">Работы</a><a href="#services">Цены</a><a href="#courses">Курсы</a></nav>
+ <a class="btn hot" href="#booking">Записаться</a>
+</div></header>
+
+<main id="top">
+<div class="hero pinkbg"><div class="wrap">
+ <h1 id="title" aria-label="Твой цвет">Твой цвет</h1>
+ <div class="hero-row">
+  <div class="hero-text">
+   <p>Делаю ногти, на которые смотрят, и учу делать такие же. Выбирай время или курс.</p>
+   <div class="acts"><a class="btn" href="#booking">Записаться на ногти</a><a class="btn alt" href="#courses">Смотреть курсы</a></div>
+   <div class="picker" id="picker"><span>Примерь цвет:</span></div>
+  </div>
+  <div class="nails" id="heroNails" aria-hidden="true"></div>
+ </div>
+</div></div>
+
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="works"><div class="wrap">
+ <h2>Работы</h2>
+ <div class="filters" id="filters"></div>
+ <div class="gallery" id="gallery"></div>
+</div></section>
+
+<section id="services" class="pinkbg"><div class="wrap">
+ <h2>Услуги и цены</h2>
+ <ul class="svc" id="svc"></ul>
+</div></section>
+
+<section id="courses"><div class="wrap">
+ <h2>Научу делать так же</h2>
+ <div class="courses">
+  <article class="course main">
+   <h3>Маникюр с нуля</h3>
+   <p>Для тех, кто ни разу не держал аппарат. В конце сделаешь полный маникюр на живой модели.</p>
+   <ol><li>Инструменты, стерилизация, рабочее место</li><li>Комбинированный маникюр</li><li>Выравнивание и покрытие под кутикулу</li><li>Базовые дизайны: френч, втирка, слайдеры</li><li>Первые клиенты: цена, фото, запись</li></ol>
+   <p>12 видеоуроков, проверка домашних заданий, чат с мастером.</p>
+   <div class="foot"><span class="price">9 900 ₽</span><button class="btn" data-course="Маникюр с нуля" data-price="9 900 ₽">Купить курс</button></div>
+   <div id="sticker" aria-hidden="true"></div>
+  </article>
+  <article class="course pk">
+   <h3>Дизайн без страха</h3>
+   <p>Френч, градиент, цветы и 3D-гель. 6 уроков для мастеров, которые уже делают покрытие.</p>
+   <div class="foot"><span class="price">4 900 ₽</span><button class="btn" data-course="Дизайн без страха" data-price="4 900 ₽">Купить курс</button></div>
+  </article>
+  <article class="course bl">
+   <h3>День один на один</h3>
+   <p>Очно, 5 часов. Разбираем твои ошибки и отрабатываем технику на модели.</p>
+   <div class="foot"><span class="price">12 000 ₽</span><button class="btn hot" data-course="День один на один" data-price="12 000 ₽">Оставить заявку</button></div>
+  </article>
+ </div>
+</div></section>
+
+<section id="booking" style="border-top:3px solid var(--pink)"><div class="wrap book">
+ <div><h2>Запись на ногти</h2><p>Выбери услугу, день и свободное время. Если нужен сложный дизайн, напиши об этом в комментарии.</p></div>
+ <form id="form" novalidate>
+  <div><label for="service">Услуга</label><select class="field" id="service"></select></div>
+  <fieldset><legend>День</legend><div class="days" id="days"></div></fieldset>
+  <fieldset><legend>Время</legend><div class="times" id="times"></div></fieldset>
+  <div class="two">
+   <div><label for="name">Имя</label><input class="field" id="name" autocomplete="name" maxlength="60"></div>
+   <div><label for="contact">Телефон или Telegram</label><input class="field" id="contact" maxlength="60"></div>
+  </div>
+  <div><label for="note">Комментарий</label><input class="field" id="note" maxlength="200" placeholder="Например: хочу дизайн «Хром»"></div>
+  <p class="err" id="err" role="alert"></p>
+  <div><button class="btn hot">Записаться</button></div>
+ </form>
+</div></section>
+</main>
+
+<footer class="pinkbg"><div class="wrap">
+ <span class="logo">klavirr</span>
+ <a href="https://t.me/+rSkW4kOBTGJjMGRi" target="_blank" rel="noopener">Telegram-канал</a>
+ <button class="link" id="openAdmin">Кабинет мастера (демо)</button>
+ <span>Демо-версия: цены, курсы и работы указаны для примера</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><h3 id="dlgTitle"></h3><div id="dlgBody"></div></dialog>
+
+<script>
+// ===== Данные: меняются здесь =====
+const SERVICES = [
+  ['Маникюр + покрытие', 'Комбинированный маникюр, выравнивание, один цвет', '2 часа', '2 200 ₽'],
+  ['Маникюр + дизайн', 'Всё то же самое и дизайн на все ногти', '2,5 часа', '2 800 ₽'],
+  ['Наращивание', 'Любая форма и длина, покрытие в один цвет', '2,5 часа', '3 500 ₽'],
+  ['Снятие + уход', 'Снятие покрытия, форма, масло', '1 час', '900 ₽']
+];
+const WORKS = [
+  ['Маджента', 'Однотон', ['#ff2bd6'], 'solid', 'lime'],
+  ['Хром', 'Эффекты', ['#cfd3de'], 'chrome', 'blue'],
+  ['Чёрный френч', 'Френч', ['#f3c9c0', '#12020f'], 'french', 'pink'],
+  ['Ромашки', 'Рисунок', ['#7db7ff', '#ffffff'], 'flower', 'orange'],
+  ['Шахматка', 'Рисунок', ['#ffffff', '#12020f'], 'check', 'pink'],
+  ['Вишня', 'Однотон', ['#8d0f2d'], 'solid', 'pale'],
+  ['Розовый френч', 'Френч', ['#f6d3ca', '#ff2bd6'], 'french', 'lime'],
+  ['Закат', 'Эффекты', ['#ff7a3d', '#ff2bd6'], 'fade', 'blue']
+];
+const TIMES = ['10:00', '12:30', '15:00', '17:30'];
+const COLORS = [['Чёрный', '#12020f'], ['Белый', '#ffffff'], ['Вишня', '#8d0f2d'], ['Кобальт', '#2438e8'], ['Лайм', '#c8f52a']];
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== Рисованные ногти (потом заменить на фото) =====
+let uid = 0;
+function nail([a, b], type) {
+  const id = 'n' + uid++, shape = 'M12 150C12 92 20 6 50 6S88 92 88 150C88 172 70 178 50 178S12 172 12 150Z';
+  let fill = a, art = '';
+  const grad = stops => `<linearGradient id="${id}g" x1="0" y1="0" x2=".35" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  let defs = '';
+  if (type === 'chrome') { defs = grad([[0, '#fff'], [.3, '#8d93a6'], [.45, '#f7f8ff'], [.65, '#6f7488'], [.8, '#e4e7f2'], [1, '#9a9fb2']]); fill = `url(#${id}g)`; }
+  if (type === 'fade') { defs = grad([[.1, a], [.9, b]]); fill = `url(#${id}g)`; }
+  if (type === 'french') art = `<path d="M0 0H100V84Q50 28 0 84Z" fill="${b}"/>`;
+  if (type === 'check') for (let y = 0; y < 9; y++) for (let x = 0; x < 5; x++) if ((x + y) % 2) art += `<rect x="${x * 20}" y="${y * 20}" width="20" height="20" fill="${b}"/>`;
+  if (type === 'flower') for (const [x, y, s] of [[38, 62, 1], [64, 108, 1.15], [32, 146, .9]]) {
+    for (let i = 0; i < 6; i++) art += `<ellipse cx="${x}" cy="${y - 11 * s}" rx="${5 * s}" ry="${9 * s}" fill="${b}" transform="rotate(${i * 60} ${x} ${y})"/>`;
+    art += `<circle cx="${x}" cy="${y}" r="${5 * s}" fill="#ffc928"/>`;
+  }
+  return `<svg viewBox="0 0 100 184" aria-hidden="true"><defs>${defs}<clipPath id="${id}"><path d="${shape}"/></clipPath></defs><g clip-path="url(#${id})"><path d="${shape}" fill="${fill}"/>${art}<path d="M27 140C26 96 32 52 44 28" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/></g></svg>`;
+}
+
+function paintHero(c) {
+  const looks = [[[c], 'solid'], [['#fff0ea', c], 'french'], [['#ccc'], 'chrome'], [[c], 'solid'], [['#fff0ea', c], 'check']];
+  const heights = [0, 13, 18, 12, -4];
+  const box = $('heroNails'), first = !box.children.length;
+  looks.forEach((look, i) => {
+    if (first) { const f = el('div', { className: 'finger' }); f.style.setProperty('--i', i); f.style.setProperty('--y', heights[i] + '%'); box.append(f); }
+    const f = box.children[i];
+    const draw = () => { f.innerHTML = finger(look); };
+    if (first || calm) return draw();
+    // палец «окунается» вниз и возвращается с новым цветом
+    clearTimeout(f.timer); f.classList.remove('dip');
+    f.timer = setTimeout(() => {
+      f.classList.add('dip');
+      f.timer = setTimeout(() => { draw(); f.timer = setTimeout(() => f.classList.remove('dip'), 260); }, 250);
+    }, i * 80);
+  });
+}
+function finger(look) {
+  const n = nail(...look).replace('<svg ', '<svg x="14" y="0" width="92" height="169" ');
+  return `<svg viewBox="0 0 120 400"><path d="M6 400V122C6 72 25 50 60 50S114 72 114 122V400Z" fill="#ffc0ef"/><path d="M96 400V130C96 96 90 70 76 54C101 60 114 82 114 122V400Z" fill="#f394dc"/><path d="M32 238Q60 248 88 238M38 252Q60 260 82 252" fill="none" stroke="#d567bb" stroke-width="4" stroke-linecap="round"/>${n}</svg>`;
+}
+function press(group, btn) { group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn)); }
+
+COLORS.forEach(([name, c], i) => {
+  const b = el('button', { className: 'sw', title: name, onclick: () => { paintHero(c); press($('picker'), b); } });
+  b.style.background = c; b.setAttribute('aria-label', name); b.setAttribute('aria-pressed', i === 0);
+  $('picker').append(b);
+});
+paintHero(COLORS[0][1]);
+
+function showWorks(cat) {
+  $('gallery').replaceChildren(...WORKS.filter(w => cat === 'Все' || w[1] === cat).map(([name, kind, colors, type, bg], i) => {
+    const b = el('button', { className: 'work', onclick: () => {
+      $('service').value = type === 'solid' ? 0 : 1; $('note').value = `Хочу дизайн «${name}»`;
+      $('booking').scrollIntoView();
+    } });
+    b.style.background = `var(--${bg})`; b.style.setProperty('--i', i);
+    if (bg === 'blue') b.style.color = '#fff';
+    b.innerHTML = `<span class="set">${nail(colors, type)}${nail(colors, type)}${nail(colors, type)}</span>`;
+    b.append(el('span', {}, el('b', { textContent: name }), el('small', { textContent: 'Хочу такие' })));
+    return b;
+  }));
+}
+['Все', ...new Set(WORKS.map(w => w[1]))].forEach((cat, i) => {
+  const b = el('button', { className: 'chip', textContent: cat, onclick: () => { showWorks(cat); press($('filters'), b); } });
+  b.setAttribute('aria-pressed', i === 0); $('filters').append(b);
+});
+showWorks('Все');
+
+SERVICES.forEach(([name, desc, dur, price], i) => {
+  $('svc').append(el('li', {}, el('h3', { textContent: name }), el('p', { textContent: `${desc}. ${dur}` }), el('span', { className: 'price', textContent: price }),
+    el('button', { className: 'btn', textContent: 'Выбрать', onclick: () => { $('service').value = i; $('booking').scrollIntoView(); } })));
+  $('service').append(new Option(`${name}, ${price}`, i));
+});
+
+// ===== Записи: в демо хранятся только в этом браузере =====
+const KEY = 'klavirr-demo';
+let memory = [];
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return memory; } };
+const save = list => { memory = list; try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} };
+
+let day = null, time = null;
+function drawTimes() {
+  const taken = load().filter(r => r.day === day).map(r => r.time);
+  if (taken.includes(time)) time = null;
+  $('times').replaceChildren(...TIMES.map(t => {
+    const b = el('button', { type: 'button', className: 'chip', textContent: t, disabled: taken.includes(t), onclick: () => { time = t; press($('times'), b); } });
+    b.setAttribute('aria-pressed', t === time); return b;
+  }));
+}
+for (let i = 1; i <= 14; i++) {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  const label = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+  const b = el('button', { type: 'button', className: 'chip', onclick: () => { day = label; press($('days'), b); drawTimes(); } },
+    d.toLocaleDateString('ru-RU', { weekday: 'short' }), el('br'), d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }));
+  if (i === 1) day = label;
+  b.setAttribute('aria-pressed', i === 1); $('days').append(b);
+}
+drawTimes();
+
+// ===== Окна =====
+const dlg = $('dlg');
+function show(title, ...body) { $('dlgTitle').textContent = title; $('dlgBody').replaceChildren(...body); if (!dlg.open) dlg.showModal(); }
+const closeBtn = text => el('button', { type: 'button', className: 'btn hot', textContent: text, onclick: () => dlg.close() });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const name = $('name').value.trim(), contact = $('contact').value.trim();
+  const problem = !time ? 'Выбери свободное время.' : !name ? 'Напиши имя.' : contact.length < 4 ? 'Оставь телефон или ник в Telegram, чтобы мастер мог ответить.' : '';
+  $('err').textContent = problem;
+  if (problem) { if (time) $(name ? 'contact' : 'name').focus(); return; }
+  const rec = { id: Date.now(), what: SERVICES[$('service').value][0], day, time, name, contact, note: $('note').value.trim() };
+  save([...load(), rec]);
+  party();
+  show('Запись есть', el('p', { textContent: `${rec.what}, ${rec.day} в ${rec.time}.` }), el('p', { textContent: 'Это демо: запись появилась в кабинете мастера в этом браузере.' }), el('div', { className: 'acts' }, closeBtn('Готово')));
+  e.target.reset(); time = null; drawTimes();
+};
+
+document.querySelectorAll('[data-course]').forEach(btn => btn.onclick = () => {
+  const { course, price } = btn.dataset;
+  const input = el('input', { className: 'field', id: 'buyer', maxLength: 60 }), err = el('p', { className: 'err' });
+  err.setAttribute('role', 'alert');
+  const form = el('form', { noValidate: true, onsubmit: e => {
+    e.preventDefault();
+    if (input.value.trim().length < 4) { err.textContent = 'Оставь телефон или ник в Telegram.'; input.focus(); return; }
+    save([...load(), { id: Date.now(), what: `Курс «${course}»`, name: price, contact: input.value.trim() }]);
+    show('Заявка принята', el('p', { textContent: `Курс «${course}», ${price}. На готовом сайте здесь откроется оплата.` }), el('div', { className: 'acts' }, closeBtn('Готово')));
+  } }, el('div', {}, el('label', { htmlFor: 'buyer', textContent: 'Телефон или Telegram' }), input), err,
+    el('div', { className: 'acts', style: 'margin:0' }, el('button', { className: 'btn hot', textContent: 'Отправить' })));
+  show(course, el('p', { textContent: price }), form);
+});
+
+// ===== Движение =====
+$('title').replaceChildren(...'Твой цвет'.split(' ').flatMap((word, w) => {
+  const box = el('b', { style: 'white-space:nowrap;font-weight:inherit' }, ...[...word].map((ch, i) => { const s = el('span', { textContent: ch }); s.style.setProperty('--i', w * 7 + i); return s; }));
+  box.setAttribute('aria-hidden', true);
+  return w ? [' ', box] : [box];
+}));
+const words = ['Маникюр', 'Дизайн', 'Наращивание', 'Курсы', 'Френч', 'Хром'];
+const strip = words.map((w, i) => `<span>${w}${nail(WORKS[i][2], WORKS[i][3])}</span>`).join('');
+$('tape').innerHTML = strip.repeat(4);
+$('sticker').innerHTML = nail(['#ff2bd6', '#ffffff'], 'flower').replace('<svg ', '<svg class="sticker" ');
+
+const hero = document.querySelector('.hero');
+if (!calm) {
+  hero.addEventListener('pointermove', e => {
+    for (const f of $('heroNails').children) {
+      const r = f.getBoundingClientRect(), near = Math.max(0, 1 - Math.abs(e.clientX - r.left - r.width / 2) / 200);
+      f.style.setProperty('--lift', -46 * near + 'px');
+    }
+  });
+  hero.addEventListener('pointerleave', () => { for (const f of $('heroNails').children) f.style.setProperty('--lift', '0px'); });
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('anim');
+    const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }));
+    document.querySelectorAll('h2').forEach(x => io.observe(x));
+  }
+}
+function party() {
+  if (calm) return;
+  for (let i = 0; i < 36; i++) {
+    const w = WORKS[i % WORKS.length], b = el('div', { className: 'bit', innerHTML: nail(w[2], w[3]) });
+    b.style.left = Math.random() * 96 + 'vw';
+    b.style.setProperty('--t', 1.6 + Math.random() * 1.6 + 's');
+    b.style.setProperty('--d', Math.random() * .7 + 's');
+    b.style.setProperty('--r', Math.random() * 900 - 450 + 'deg');
+    b.onanimationend = () => b.remove();
+    dlg.append(b);
+  }
+}
+
+function admin() {
+  const list = load().reverse();
+  const rows = list.map(r => el('div', { className: 'rec' },
+    el('div', {}, el('b', { textContent: r.what }), el('div', { textContent: [r.day && `${r.day}, ${r.time}`, r.name, r.contact, r.note].filter(Boolean).join(' · ') })),
+    el('button', { className: 'link', textContent: 'Удалить', onclick: () => { save(load().filter(x => x.id !== r.id)); drawTimes(); admin(); } })));
+  show('Записи и заявки', ...(rows.length ? rows : [el('p', { textContent: 'Пока пусто. Запишись через форму, и запись появится здесь.' })]), el('div', { className: 'acts' }, closeBtn('Закрыть')));
+}
+$('openAdmin').onclick = admin;
+</script>
+</body>
+</html>
